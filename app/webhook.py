@@ -1,16 +1,32 @@
-from fastapi import APIRouter, Request
+from app.services.pr_service import get_pr_files
+from fastapi import APIRouter
+from app.models import GitHubWebhook
 
 router = APIRouter()
 
 
 @router.post("/webhook")
-async def github_webhook(request: Request):
-    payload = await request.json()
+async def github_webhook(payload: GitHubWebhook):
 
-    print("=" * 60)
-    print("📩 Webhook Received")
-    print(payload)
-    print("=" * 60)
+    print("\n========== NEW PR EVENT ==========")
+
+    print(f"Action      : {payload.action}")
+    print(f"Repository  : {payload.repository.full_name}")
+    print(f"PR Number   : {payload.pull_request.number}")
+    print(f"PR Title    : {payload.pull_request.title}")
+    print(f"Author      : {payload.pull_request.user.login}")
+
+    files = get_pr_files(
+    payload.repository.full_name,
+    payload.pull_request.number
+)
+
+print("\nChanged Files:")
+
+for file in files:
+    print(file.filename)
+
+    print("==================================\n")
 
     return {
         "status": "received"
