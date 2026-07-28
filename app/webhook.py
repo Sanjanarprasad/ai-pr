@@ -1,6 +1,6 @@
-from app.services.pr_service import get_pr_files
 from fastapi import APIRouter
 from app.models import GitHubWebhook
+from app.services.pr_service import get_pr_files
 
 router = APIRouter()
 
@@ -16,15 +16,16 @@ async def github_webhook(payload: GitHubWebhook):
     print(f"PR Title    : {payload.pull_request.title}")
     print(f"Author      : {payload.pull_request.user.login}")
 
+    # Fetch changed files from the PR
     files = get_pr_files(
-    payload.repository.full_name,
-    payload.pull_request.number
-)
+        payload.repository.full_name,
+        payload.pull_request.number
+    )
 
-print("\nChanged Files:")
+    print("\nChanged Files:")
 
-for file in files:
-    print(file.filename)
+    for file in files:
+        print(file.filename)
 
     print("==================================\n")
 
