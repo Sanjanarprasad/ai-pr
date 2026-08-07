@@ -9,4 +9,16 @@ def get_pr_files(repo_name: str, pr_number: int):
 
     files = pr.get_files()
 
-    return files
+    changed_files = []
+
+    for file in files:
+        changed_files.append({
+            "filename": file.filename,
+            "status": file.status,
+            "additions": file.additions,
+            "deletions": file.deletions,
+            "changes": file.changes,
+            "patch": file.patch
+        })
+
+    return changed_files

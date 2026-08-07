@@ -16,7 +16,6 @@ async def github_webhook(payload: GitHubWebhook):
     print(f"PR Title    : {payload.pull_request.title}")
     print(f"Author      : {payload.pull_request.user.login}")
 
-    # Fetch changed files from the PR
     files = get_pr_files(
         payload.repository.full_name,
         payload.pull_request.number
@@ -29,6 +28,4 @@ async def github_webhook(payload: GitHubWebhook):
 
     print("==================================\n")
 
-    return {
-        "status": "received"
-    }
+    return {"status": "received"}
